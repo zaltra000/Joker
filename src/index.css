@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: "Cairo", sans-serif;
+  --color-joker-purple: #9333ea;
+  --color-joker-cyan: #06b6d4;
+  --color-joker-green: #10b981;
+  --color-joker-pink: #ec4899;
+  --color-dark-bg: #030303;
+  --color-dark-surface: #0a0a0a;
+}
+
+@layer base {
+  body {
+    font-family: "Cairo", sans-serif;
+    background-color: var(--color-dark-bg);
+    color: #f8fafc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: default; /* We will use a custom cursor on desktop */
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030303;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-joker-purple);
+  }
+
+  /* Hide custom cursor on touch devices */
+  @media (pointer: coarse) {
+    .custom-cursor {
+      display: none !important;
+    }
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-panel-hover {
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  
+  .glass-panel-hover:hover {
+    background: rgba(25, 25, 25, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px -15px rgba(147, 51, 234, 0.25);
+  }
+
+  .text-gradient-joker {
+    background: linear-gradient(135deg, #c084fc 0%, #22d3ee 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(to right, #e9d5ff, #a855f7, #7e22ce);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-mesh {
+    background-image: 
+      radial-gradient(at 20% 20%, rgba(147, 51, 234, 0.15) 0px, transparent 40%),
+      radial-gradient(at 80% 20%, rgba(6, 182, 212, 0.15) 0px, transparent 40%),
+      radial-gradient(at 80% 80%, rgba(16, 185, 129, 0.15) 0px, transparent 40%),
+      radial-gradient(at 20% 80%, rgba(236, 72, 153, 0.15) 0px, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+  
+  .animate-marquee-reverse {
+    animation: marquee-reverse 35s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
+  }
+  
+  @keyframes marquee-reverse {
+    0% { transform: translateX(50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .glow-button {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glow-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.7s ease;
+  }
+  
+  .glow-button:hover::before {
+    left: 100%;
+  }
+
+  /* 3D Card Effects */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .translate-z-10 {
+    transform: translateZ(30px);
+  }
+  
+  .translate-z-20 {
+    transform: translateZ(60px);
+  }
+}
